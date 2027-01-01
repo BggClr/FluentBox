@@ -1,0 +1,339 @@
+﻿# KeePass element = Fluent UI System Icons candidates (the first one that exists wins).
+# A candidate is "name" (the colour variant is used if it exists, otherwise the regular
+# outline, tinted with the text colour at run time) or "name@filled#RRGGBB" (filled
+# variant in a fixed colour).
+#
+# Keys: menu/toolbar item field names of KeePass' MainForm without "m_",
+# or "pw:<PwIcon name>" for the standard entry / group icons.
+
+# ---------------- Toolbar ----------------
+tbNewDatabase          = document_add
+tbOpenDatabase         = folder_open@filled#F4B400 folder_open
+tbSaveDatabase         = save
+tbSaveAll              = save_multiple
+tbAddEntry             = add_circle
+tbAddEntryDefault      = add_circle
+tbCopyUserName         = person
+tbCopyPassword         = password key
+tbOpenUrl              = globe
+tbOpenUrlDefault       = globe
+tbCopyUrl              = link
+tbAutoType             = keyboard
+tbFind                 = search
+tbEntryViewsDropDown   = filter
+tbViewsShowAll         = text_bullet_list_square
+tbViewsShowExpired     = calendar_cancel
+tbLockWorkspace        = lock_closed
+tbCloseTab             = dismiss
+
+# ---------------- File ----------------
+menuFileNew            = document_add
+menuFileOpen           = folder_open@filled#F4B400 folder_open
+menuFileOpenLocal      = folder_open@filled#F4B400 folder_open
+menuFileOpenUrl        = globe
+menuFileRecent         = history
+menuFileClose          = dismiss
+menuFileSave           = save
+menuFileSaveAs         = save_edit save
+menuFileSaveAsLocal    = save
+menuFileSaveAsUrl      = globe
+menuFileSaveAsCopy     = save_multiple
+menuFileDbSettings     = database
+menuFileChangeMasterKey = key_multiple key
+menuFilePrint          = print
+menuFilePrintDatabase  = print
+menuFileImport         = arrow_import
+menuFileExport         = arrow_export
+menuFileSync           = arrow_sync
+menuFileSyncFile       = arrow_sync
+menuFileSyncUrl        = globe
+menuFileSyncRecent     = history
+menuFileFind           = search
+menuFileLock           = lock_closed
+menuFileExit           = door_arrow_right
+
+# ---------------- Group ----------------
+menuGroupAdd           = folder_add@filled#F4B400 folder_add
+menuGroupEdit          = edit
+menuGroupDuplicate     = copy_add copy
+menuGroupDelete        = delete
+menuGroupEmptyRB       = delete
+menuGroupRearrange     = arrow_sort arrow_up
+menuGroupSort          = text_sort_ascending
+menuGroupSortRec       = text_sort_ascending
+menuGroupMoveToTop     = arrow_upload arrow_up
+menuGroupMoveOneUp     = arrow_up
+menuGroupMoveOneDown   = arrow_down
+menuGroupMoveToBottom  = arrow_download arrow_down
+menuGroupPrint         = print
+menuGroupExport        = arrow_export
+menuGroupClipCopy      = copy
+menuGroupClipPaste     = clipboard_paste
+menuGroupDX            = arrow_swap
+
+# ---------------- Entry ----------------
+menuEntryAdd           = add_circle
+menuEntryEdit          = edit
+menuEntryEditQuick     = edit
+menuEntryDuplicate     = copy_add copy
+menuEntryDelete        = delete
+menuEntrySelectAll     = select_all_on checkbox
+menuEntryCopyUserName  = person
+menuEntryCopyPassword  = password key
+menuEntryUrl           = globe
+menuEntryOpenUrl       = open
+menuEntryCopyUrl       = link
+menuEntryOtherData     = clipboard
+menuEntryAttachments   = attach
+menuEntryPerformAutoType = keyboard
+menuEntryAutoTypeAdv   = keyboard
+menuEntryColor         = color
+menuEntryIcon          = image
+menuEntryTagAdd        = tag
+menuEntryTagRemove     = tag_dismiss tag
+menuEntryTagNew        = tag
+menuEntryPrint         = print
+menuEntryExport        = arrow_export
+menuEntryRearrange     = arrow_sort arrow_up
+menuEntryMoveToGroup   = folder_arrow_right
+menuEntryClipCopy      = copy
+menuEntryClipPaste     = clipboard_paste
+menuEntryMoveToTop     = arrow_upload arrow_up
+menuEntryMoveOneUp     = arrow_up
+menuEntryMoveOneDown   = arrow_down
+menuEntryMoveToBottom  = arrow_download arrow_down
+menuEntryOtpGenSettings = clock
+menuEntryCompare       = arrow_swap
+menuEntryDX            = arrow_swap
+
+# ---------------- Find ----------------
+menuFindInDatabase     = search
+menuFindInGroup        = search
+menuFindAll            = text_bullet_list_square
+menuFindParentGroup    = folder_open@filled#F4B400 folder_open
+menuFindExp            = calendar_cancel
+menuFindExpIn          = calendar_clock
+menuFindDupPasswords   = copy
+menuFindSimPasswordsP  = copy
+menuFindSimPasswordsC  = copy
+menuFindPwQuality      = gauge
+menuFindLarge          = document
+menuFindLastMod        = history
+menuFindHistory        = history
+menuFindTag            = tag
+menuFindProfiles       = options
+
+# ---------------- View ----------------
+menuViewConfigColumns  = table
+menuViewSortBy         = text_sort_ascending
+menuChangeLanguage     = translate local_language
+
+# ---------------- Tools ----------------
+menuToolsPwGenerator   = password key
+menuToolsGeneratePwList = text_bullet_list_square
+menuToolsTanWizard     = wand
+menuToolsDb            = database
+menuToolsDbMaintenance = wrench
+menuToolsDbDelDupEntries = delete
+menuToolsDbDelEmptyGroups = delete
+menuToolsDbDelUnusedIcons = delete
+menuToolsDbXmlRep      = code
+menuToolsAdv           = toolbox
+menuToolsTriggers      = flash
+menuToolsPlugins       = puzzle_piece
+menuToolsOptions       = settings
+
+# ---------------- Help ----------------
+menuHelpContents       = question_circle
+menuHelpWebsite        = globe
+menuHelpDonate         = heart
+menuHelpCheckForUpdates = arrow_sync
+menuHelpAbout          = info
+
+# ---------------- Tray ----------------
+ctxTrayTray            = window
+ctxTrayLock            = lock_closed
+ctxTrayOptions         = settings
+ctxTrayGenPw           = password key
+ctxTrayFileExit        = door_arrow_right
+
+# ---------------- Standard entry / group icons (PwIcon) ----------------
+pw:Key                 = key@filled#E8A317 key
+pw:World               = globe
+pw:Warning             = warning
+pw:NetworkServer       = server
+pw:MarkedDirectory     = document_folder
+pw:UserCommunication   = people_chat chat_multiple
+pw:Parts               = puzzle_piece
+pw:Notepad             = notebook
+pw:WorldSocket         = plug_connected
+pw:Identity            = contact_card
+pw:PaperReady          = document_checkmark document
+pw:Digicam             = camera
+pw:IRCommunication     = phone
+pw:MultiKeys           = key_multiple@filled#E8A317 key_multiple
+pw:Energy              = lightbulb
+pw:Scanner             = scan_type
+pw:WorldStar           = bookmark
+pw:CDRom               = record
+pw:Monitor             = desktop
+pw:EMail               = mail
+pw:Configuration       = settings
+pw:ClipboardReady      = clipboard
+pw:PaperNew            = document_add
+pw:Screen              = tv desktop
+pw:EnergyCareful       = warning
+pw:EMailBox            = mail_multiple
+pw:Disk                = save
+pw:Drive               = hard_drive
+pw:PaperQ              = notebook_question_mark
+pw:TerminalEncrypted   = lock_shield
+pw:Console             = code_block code
+pw:Printer             = print
+pw:ProgramIcons        = apps
+pw:Run                 = fast_forward_circle play
+pw:Settings            = wrench
+pw:WorldComputer       = phone_laptop laptop
+pw:Archive             = archive
+pw:Homebanking         = savings
+pw:DriveWindows        = hard_drive
+pw:Clock               = clock
+pw:EMailSearch         = mail_alert
+pw:PaperFlag           = flag
+pw:Memory              = developer_board
+pw:TrashBin            = delete
+pw:Note                = note
+pw:Expired             = dismiss_circle
+pw:Info                = question_circle
+pw:Package             = box
+pw:Folder              = folder@filled#F4B400
+pw:FolderOpen          = folder_open@filled#F4B400
+pw:FolderPackage       = folder_zip@filled#F4B400
+pw:LockOpen            = lock_open
+pw:PaperLocked         = document_lock
+pw:Checked             = checkmark_circle
+pw:Pen                 = edit
+pw:Thumbnail           = image
+pw:Book                = book
+pw:List                = text_bullet_list_square
+pw:UserKey             = person_key
+pw:Tool                = wrench_screwdriver
+pw:Home                = home
+pw:Star                = star
+pw:Tux                 = animal_paw_print
+pw:Feather             = calligraphy_pen
+pw:Apple               = food_apple
+pw:Wiki                = library
+pw:Money               = coin_multiple
+pw:Certificate         = certificate
+pw:BlackBerry          = phone
+
+# ---------------- Plugin ----------------
+FluentBoxMenu          = paint_brush
+
+# ---------------- Dialog buttons ("dlg:" + button field name without "m_") ----------------
+dlg:btnGenPw           = wand key_multiple
+dlg:btnTools           = toolbox wrench
+dlg:btnStandardExpires = calendar_clock
+dlg:btnTags            = tag
+dlg:cbQualityCheck     = info
+
+# ---------------- KeePass built-in images ("res:" + Properties.Resources name without "B16x16_") ----------------
+# Recognised by their pixels wherever KeePass shows them (dialog menus, buttons, dynamic menus).
+res:1DownArrow         = arrow_down
+res:1UpArrow           = arrow_up
+res:2DownArrow         = arrow_download arrow_down
+res:2UpArrow           = arrow_upload arrow_up
+res:Apply              = checkmark_circle
+res:ASCII              = text_font text_t
+res:Attach             = attach
+res:Binary             = code
+res:BlockDevice        = hard_drive hdd storage
+res:Browser            = globe
+res:Color_Fill         = paint_bucket
+res:Colorize           = color
+res:CompFile           = document_arrow_right document
+res:Configure          = wrench
+res:Cut                = cut
+res:DeleteEntry        = delete
+res:Edit               = edit
+res:EditCopy           = copy
+res:EditCopyLink       = link
+res:EditCopyUrl        = link
+res:EditDelete         = delete
+res:EditPaste          = clipboard_paste
+res:EditShred          = delete_dismiss delete
+res:Error              = dismiss_circle
+res:Exit               = power
+res:File_Close         = dismiss_circle
+res:File_Locked        = document_lock lock_closed
+res:File_SaveAll       = save_multiple
+res:FileNew            = document_add
+res:FilePrint          = print
+res:FileQuickPrint     = print
+res:FileSave           = save
+res:FileSaveAs         = save_edit save
+res:Folder             = folder@filled#F4B400
+res:Folder_2           = folder@filled#F4B400
+res:Folder_Blue_Open   = folder_open@filled#F4B400
+res:Folder_Home        = home
+res:Folder_Inbox       = arrow_download
+res:Folder_Locked      = lock_closed
+res:Folder_New_Ex      = folder_add@filled#F4B400 folder_add
+res:Folder_Outbox      = arrow_upload
+res:Folder_Txt         = document_text
+res:Folder_Yellow_Open = folder_open@filled#F4B400
+res:FontBold           = text_bold
+res:FontItalic         = text_italic
+res:FontStrikeout      = text_strikethrough
+res:FontUnderline      = text_underline
+res:FTP                = server cloud
+res:Help               = question_circle
+res:History            = history
+res:History_Clear      = history_dismiss history
+res:HTML               = code
+res:HwInfo             = info
+res:Identity           = contact_card
+res:KaboodleLoop       = arrow_repeat_all
+res:Key_New            = key_multiple key
+res:Keyboard_Layout    = keyboard
+res:KGPG_Gen           = password key
+res:KGPG_Import        = arrow_import
+res:KGPG_Info          = key@filled#E8A317
+res:KGPG_Key1          = key@filled#E8A317
+res:KGPG_Key2          = key
+res:KGPG_Key3          = key@filled#E8A317
+res:KGPG_Sign          = signature
+res:KNotes             = note
+res:KOrganizer         = calendar_ltr calendar
+res:KRec_Record        = record
+res:KTouch             = keyboard
+res:Laptop_Charge      = battery_charge
+res:LockWorkspace      = lock_closed
+res:Make_KDevelop      = code
+res:MessageBox_Critical = dismiss_circle
+res:MessageBox_Info    = info
+res:MessageBox_Warning = warning
+res:Misc               = settings
+res:No                 = dismiss_circle
+res:Package_Development = box
+res:Package_Settings   = toolbox
+res:Personal           = person
+res:Redo               = arrow_redo
+res:Reload_Page        = arrow_sync
+res:Services           = star
+res:Spreadsheet        = table
+res:TextAlignCenter    = text_align_center
+res:TextAlignLeft      = text_align_left
+res:TextAlignRight     = text_align_right
+res:Toggle_Log         = text_bullet_list
+res:Trashcan_Full      = delete
+res:Undo               = arrow_undo
+res:View_Detailed      = list
+res:Window_2Horz1Vert  = layout_column_two grid
+res:Window_3Horz       = table
+res:Wizard             = wand
+res:WWW                = globe
+res:XMag               = search
+res:MenuCheck          = checkmark
+res:MenuRadio          = circle_small@filled#808080 circle@filled#808080

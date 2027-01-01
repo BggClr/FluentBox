@@ -1,0 +1,16 @@
+# Build output
+dist/
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Local KeePass used for building (see build.ps1)
+/KeePass/
+
+# IconGen working files
+IconGen.exe
+fsi/
+svglist.txt
+needed.txt

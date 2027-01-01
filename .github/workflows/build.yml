@@ -1,0 +1,96 @@
+name: Build
+
+# Every push and pull request is built; a tag "v1.2.3" publishes a release:
+#   git tag v1.2.3 && git push origin v1.2.3
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write # creating releases
+
+env:
+  KEEPASS_VERSION: "2.62"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $v = $env:GITHUB_REF_NAME.Substring(1)
+            if ($v -notmatch '^\d+\.\d+(\.\d+)?$') { throw "Tag must look like v1.2 or v1.2.3, got $env:GITHUB_REF_NAME" }
+          } else {
+            # Development build: version from AssemblyInfo, build number from the run
+            $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.(\d+)\.(\d+)' | Select-Object -First 1
+            $v = "$($m.Matches[0].Groups[1].Value).$($m.Matches[0].Groups[2].Value).$($m.Matches[0].Groups[3].Value)"
+          }
+          $parts = @($v.Split('.')); while ($parts.Count -lt 3) { $parts += "0" }
+          $v3 = ($parts[0..2] -join '.')
+          $v4 = if ($env:GITHUB_REF -like "refs/tags/v*") { "$v3.0" } else { "$v3.$env:GITHUB_RUN_NUMBER" }
+          "version=$v3" >> $env:GITHUB_OUTPUT
+          "version4=$v4" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $v4"
+
+      - name: Stamp version
+        shell: pwsh
+        run: |
+          $f = "FluentBox/Properties/AssemblyInfo.cs"
+          $t = Get-Content $f -Raw
+          $t = $t -replace 'AssemblyVersion\("[^"]*"\)', 'AssemblyVersion("${{ steps.ver.outputs.version4 }}")'
+          $t = $t -replace 'AssemblyFileVersion\("[^"]*"\)', 'AssemblyFileVersion("${{ steps.ver.outputs.version4 }}")'
+          Set-Content $f $t -NoNewline -Encoding utf8
+
+      - name: Cache KeePass
+        id: kpcache
+        uses: actions/cache@v4
+        with:
+          path: KeePass
+          key: keepass-${{ env.KEEPASS_VERSION }}
+
+      - name: Download KeePass ${{ env.KEEPASS_VERSION }}
+        if: steps.kpcache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $url = "https://sourceforge.net/projects/keepass/files/KeePass%202.x/$env:KEEPASS_VERSION/KeePass-$env:KEEPASS_VERSION.zip/download"
+          curl.exe -fsSL --retry 3 -o KeePass.zip $url  # no browser User-Agent: SourceForge then redirects straight to a mirror
+          Expand-Archive KeePass.zip -DestinationPath KeePass
+          if (-not (Test-Path KeePass/KeePass.exe)) { throw "KeePass.exe missing in the download" }
+
+      - name: Build DLL and PLGX
+        shell: pwsh
+        run: |
+          ./build.ps1 -KeePassDir "$PWD/KeePass" -Plgx
+          if (-not (Test-Path dist/FluentBox.plgx)) { throw "PLGX was not created" }
+          Get-ChildItem dist
+
+      - name: Version file for KeePass update check
+        shell: pwsh
+        run: |
+          # Format: https://keepass.info/help/v2_dev/plg_index.html#upd
+          Set-Content dist/version.txt ":`nFluentBox:${{ steps.ver.outputs.version }}`n:`n" -NoNewline -Encoding ascii
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FluentBox-${{ steps.ver.outputs.version4 }}
+          path: dist/*
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: FluentBox ${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          files: |
+            dist/FluentBox.plgx
+            dist/FluentBox.dll
+            dist/version.txt
