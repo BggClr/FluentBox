@@ -4,10 +4,18 @@ name: Build
 # Every push to main publishes a release v<major>.<minor>: the major number comes
 # from FluentBox/Properties/AssemblyInfo.cs (raise it by hand), the minor number
 # is the last "v<major>.*" tag + 1.
+# Only changes to the plugin itself build (README, this workflow, tools/ don't);
+# a build can always be started by hand (Actions → Build → Run workflow).
 on:
   push:
     branches: [main]
+    paths:
+      - "FluentBox/**"
+      - "build.ps1"
   pull_request:
+    paths:
+      - "FluentBox/**"
+      - "build.ps1"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +48,7 @@ jobs:
           $minors = @(git tag --list "v$major.*" | ForEach-Object { if ($_ -match '^v\d+\.(\d+)(\.\d+)?$') { [int]$matches[1] } })
           $next = if ($minors.Count -gt 0) { ($minors | Measure-Object -Maximum).Maximum + 1 } else { 0 }
           $v = "$major.$next"
-          $release = ($env:GITHUB_EVENT_NAME -eq 'push') -and ($env:GITHUB_REF -eq 'refs/heads/main')
+          $release = ($env:GITHUB_EVENT_NAME -ne 'pull_request') -and ($env:GITHUB_REF -eq 'refs/heads/main')
           $v4 = if ($release) { "$v.0.0" } else { "$v.0.$env:GITHUB_RUN_NUMBER" }
           "version=$v" >> $env:GITHUB_OUTPUT
           "version4=$v4" >> $env:GITHUB_OUTPUT

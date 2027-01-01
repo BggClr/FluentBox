@@ -74,9 +74,9 @@ The code is C# 5, so that KeePass can compile the PLGX with the .NET Framework's
 
 ### Releases
 
-GitHub Actions (`.github/workflows/build.yml`) builds the DLL and the PLGX on every push and pull request (as build artifacts).
+GitHub Actions (`.github/workflows/build.yml`) builds the DLL and the PLGX when the plugin changes (`FluentBox/**` or `build.ps1`); changes to the README, the workflow or `tools/` don't build. A build can also be started by hand (Actions → Build → Run workflow).
 
-Every push to `main` publishes a release `v<major>.<minor>` (`v1.1`, `v1.2`, …): the major number comes from `AssemblyVersion` in `FluentBox/Properties/AssemblyInfo.cs` (raise it by hand for a big step), the minor number is counted by the workflow (last `v<major>.*` tag + 1). There is nothing to bump for an ordinary release.
+Every such build on `main` publishes a release `v<major>.<minor>` (`v1.1`, `v1.2`, …): the major number comes from `AssemblyVersion` in `FluentBox/Properties/AssemblyInfo.cs` (raise it by hand for a big step), the minor number is counted by the workflow (last `v<major>.*` tag + 1). There is nothing to bump for an ordinary release.
 
 Each release carries `FluentBox.plgx`, `FluentBox.dll` and `version.txt`. KeePass checks for updates with that file: the plugin's `UpdateUrl` points to `releases/latest/download/version.txt`.
 
