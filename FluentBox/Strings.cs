@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 
 using KeePass;
 
@@ -16,11 +15,13 @@ namespace FluentBox
 			{
 				if (!g_obRu.HasValue)
 				{
+					// Follow KeePass's own UI language. Its built-in English has no
+					// translation file, so the code is empty then: that means English,
+					// not the Windows language (KeePass itself stays English too).
 					string strLang = null;
 					try { strLang = Program.Translation.Properties.Iso6391Code; }
 					catch (Exception) { }
-					if (string.IsNullOrEmpty(strLang))
-						strLang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+					if (strLang == null) strLang = string.Empty;
 					g_obRu = string.Equals(strLang, "ru", StringComparison.OrdinalIgnoreCase) ||
 						string.Equals(strLang, "uk", StringComparison.OrdinalIgnoreCase) ||
 						string.Equals(strLang, "be", StringComparison.OrdinalIgnoreCase);
