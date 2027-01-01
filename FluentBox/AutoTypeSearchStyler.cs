@@ -142,8 +142,7 @@ namespace FluentBox
 					Label lblNo = Field<Label>(m_f, "mNoResultsLabel");
 					if (lblNo != null) lblNo.Font = Theme.UiFont(9.0f, FontStyle.Italic);
 
-					Label lblInfo = Field<Label>(m_f, "mInfoLabel");
-					if (lblInfo != null) lblInfo.Font = Theme.UiFont(9.0f, FontStyle.Regular);
+					StyleInfoBar();
 
 					m_f.ResumeLayout(true);
 
@@ -183,6 +182,63 @@ namespace FluentBox
 				Native.SetControlTheme(m_lb, Theme.P.IsDark, "DarkMode_Explorer", "Explorer"); // scroll bar
 			}
 
+			/// <summary>WinUI InfoBar: a rounded card with the informational icon
+			/// (accent circle with "i") and the message, inset like the search box.</summary>
+			private void StyleInfoBar()
+			{
+				Control pnl = Field<Control>(m_f, "mInfoBanner");
+				Label lbl = Field<Label>(m_f, "mInfoLabel");
+				if ((pnl == null) || (lbl == null) || string.IsNullOrEmpty(lbl.Text)) return; // no info text: the bar is hidden
+				Control pic = Field<Control>(m_f, "mInfoBannerImage");
+				if (pic != null) pic.Visible = false;
+
+				lbl.Font = Theme.UiFont(9.0f, FontStyle.Regular);
+				lbl.AutoSize = false;
+				lbl.Dock = DockStyle.Fill;
+				lbl.TextAlign = ContentAlignment.MiddleLeft;
+				lbl.AutoEllipsis = true;
+				lbl.UseMnemonic = false;
+				lbl.Padding = Padding.Empty;
+				lbl.Margin = Padding.Empty;
+
+				// Room for the icon on the left; 1 px for the card stroke elsewhere
+				pnl.Padding = new Padding(S(44), S(1), S(12), S(1));
+				pnl.Margin = new Padding(S(8), S(8), S(8), 0);
+				pnl.Height = Math.Max(S(40), lbl.Font.Height + S(18));
+				PropertyInfo piDb = typeof(Control).GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic);
+				if (piDb != null) piDb.SetValue(pnl, true, null);
+				pnl.Paint += OnInfoBarPaint;
+				pnl.Resize += delegate(object sender, EventArgs e) { pnl.Invalidate(); };
+			}
+
+			private void OnInfoBarPaint(object sender, PaintEventArgs e)
+			{
+				try
+				{
+					Control pnl = (Control)sender;
+					Palette p = Theme.P;
+					Graphics g = e.Graphics;
+					g.Clear(m_f.BackColor);
+					g.SmoothingMode = SmoothingMode.AntiAlias;
+					RectangleF r = new RectangleF(0.5f, 0.5f, pnl.Width - 1.0f, pnl.Height - 1.0f);
+					Theme.FillRound(g, p.Card, r, 4 * m_s);
+					Theme.DrawRound(g, p.Stroke, r, 4 * m_s);
+
+					// Informational icon: accent circle with a white "i"
+					float d = 16 * m_s;
+					RectangleF rc = new RectangleF(S(16), (pnl.Height - d) / 2.0f, d, d);
+					using (SolidBrush br = new SolidBrush(p.Accent)) { g.FillEllipse(br, rc); }
+					float cx = rc.X + d / 2.0f;
+					using (SolidBrush br = new SolidBrush(p.AccentText))
+					{
+						float dDot = 2.2f * m_s;
+						g.FillEllipse(br, cx - dDot / 2.0f, rc.Y + 3.2f * m_s, dDot, dDot);
+						g.FillRectangle(br, cx - 0.9f * m_s, rc.Y + 6.6f * m_s, 1.8f * m_s, 6.2f * m_s);
+					}
+				}
+				catch (Exception ex) { Log.Error("AutoTypeSearchStyler.InfoBar", ex); }
+			}
+
 			private void ApplyColors()
 			{
 				Palette p = Theme.P;
@@ -205,12 +261,9 @@ namespace FluentBox
 
 				// "AutoType failed to find ..." info bar (WinUI InfoBar, informational)
 				Control pnlInfo = Field<Control>(m_f, "mInfoBanner");
-				Color clrInfo = Palette.Blend(p.Accent, p.Card, p.IsDark ? 0.82 : 0.88);
-				if (pnlInfo != null) pnlInfo.BackColor = clrInfo;
+				if (pnlInfo != null) { pnlInfo.BackColor = clrBack; pnlInfo.Invalidate(); }
 				Label lblInfo = Field<Label>(m_f, "mInfoLabel");
-				if (lblInfo != null) { lblInfo.BackColor = clrInfo; lblInfo.ForeColor = p.Text; }
-				Control picInfo = Field<Control>(m_f, "mInfoBannerImage");
-				if (picInfo != null) picInfo.BackColor = clrInfo;
+				if (lblInfo != null) { lblInfo.BackColor = p.Card; lblInfo.ForeColor = p.Text; }
 
 				Button btnClose = Field<Button>(m_f, "mCloseButton");
 				if (btnClose != null)
