@@ -11,5 +11,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]
 [assembly: Guid("6d1f3c2a-7b4e-4f0e-9a51-46b0c8e2f101")]
+// Only major.minor matter: the build (.github/workflows/build.yml) sets the patch
+// number from the release tags, one release per push to main.
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]

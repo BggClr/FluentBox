@@ -1,9 +1,9 @@
 name: Build
 
 # Every push and pull request is built (the plugin files are kept as build artifacts).
-# Releases: the version in FluentBox/Properties/AssemblyInfo.cs is the source of truth.
-# When a push to main carries a version that has no tag "v<version>" yet, the tag
-# and the GitHub release are created automatically. So: bump the version, push.
+# Every push to main publishes a release. Major.minor come from
+# FluentBox/Properties/AssemblyInfo.cs (raise them by hand for bigger steps);
+# the patch number is the last "v<major>.<minor>.*" tag + 1.
 on:
   push:
     branches: [main]
@@ -27,25 +27,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # tags, to find out whether this version was released already
+          fetch-depth: 0 # tags, to find the next patch number
 
       - name: Version
         id: ver
         shell: pwsh
         run: |
-          $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.(\d+)\.(\d+)' | Select-Object -First 1
+          $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.(\d+)' | Select-Object -First 1
           if (-not $m) { throw "AssemblyVersion not found" }
-          $g = $m.Matches[0].Groups
-          $v = "$($g[1].Value).$($g[2].Value).$($g[3].Value)"
-          $tag = "v$v"
-          $exists = [bool](git tag --list $tag)
-          $release = ($env:GITHUB_EVENT_NAME -ne 'pull_request') -and ($env:GITHUB_REF -eq 'refs/heads/main') -and (-not $exists)
+          $mm = "$($m.Matches[0].Groups[1].Value).$($m.Matches[0].Groups[2].Value)"
+          # Next patch number after the released ones of this major.minor
+          $patches = @(git tag --list "v$mm.*" | ForEach-Object { if ($_ -match '^v\d+\.\d+\.(\d+)$') { [int]$matches[1] } })
+          $next = if ($patches.Count -gt 0) { ($patches | Measure-Object -Maximum).Maximum + 1 } else { 0 }
+          $v = "$mm.$next"
+          $release = ($env:GITHUB_EVENT_NAME -eq 'push') -and ($env:GITHUB_REF -eq 'refs/heads/main')
           $v4 = if ($release) { "$v.0" } else { "$v.$env:GITHUB_RUN_NUMBER" }
           "version=$v" >> $env:GITHUB_OUTPUT
           "version4=$v4" >> $env:GITHUB_OUTPUT
-          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "tag=v$v" >> $env:GITHUB_OUTPUT
           "release=$($release.ToString().ToLower())" >> $env:GITHUB_OUTPUT
-          Write-Host "Version $v4, tag $tag exists: $exists, release: $release"
+          Write-Host "Version $v4, release: $release"
 
       - name: Stamp version
         shell: pwsh
