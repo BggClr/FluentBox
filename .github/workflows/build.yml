@@ -1,9 +1,9 @@
 name: Build
 
 # Every push and pull request is built (the plugin files are kept as build artifacts).
-# Every push to main publishes a release. Major.minor come from
-# FluentBox/Properties/AssemblyInfo.cs (raise them by hand for bigger steps);
-# the patch number is the last "v<major>.<minor>.*" tag + 1.
+# Every push to main publishes a release v<major>.<minor>: the major number comes
+# from FluentBox/Properties/AssemblyInfo.cs (raise it by hand), the minor number
+# is the last "v<major>.*" tag + 1.
 on:
   push:
     branches: [main]
@@ -27,27 +27,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # tags, to find the next patch number
+          fetch-depth: 0 # tags, to find the next version number
 
       - name: Version
         id: ver
         shell: pwsh
         run: |
-          $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.(\d+)' | Select-Object -First 1
+          $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.' | Select-Object -First 1
           if (-not $m) { throw "AssemblyVersion not found" }
-          $mm = "$($m.Matches[0].Groups[1].Value).$($m.Matches[0].Groups[2].Value)"
-          # Next patch number after the released ones of this major.minor
-          $patches = @(git tag --list "v$mm.*" | ForEach-Object { if ($_ -match '^v\d+\.\d+\.(\d+)$') { [int]$matches[1] } })
-          $next = if ($patches.Count -gt 0) { ($patches | Measure-Object -Maximum).Maximum + 1 } else { 0 }
-          $v = "$mm.$next"
+          $major = $m.Matches[0].Groups[1].Value
+          # Next minor number after the released "v<major>.<minor>" (older "v<major>.<minor>.<patch>" tags count too)
+          $minors = @(git tag --list "v$major.*" | ForEach-Object { if ($_ -match '^v\d+\.(\d+)(\.\d+)?$') { [int]$matches[1] } })
+          $next = if ($minors.Count -gt 0) { ($minors | Measure-Object -Maximum).Maximum + 1 } else { 0 }
+          $v = "$major.$next"
           $release = ($env:GITHUB_EVENT_NAME -eq 'push') -and ($env:GITHUB_REF -eq 'refs/heads/main')
-          $v4 = if ($release) { "$v.0" } else { "$v.$env:GITHUB_RUN_NUMBER" }
+          $v4 = if ($release) { "$v.0.0" } else { "$v.0.$env:GITHUB_RUN_NUMBER" }
           "version=$v" >> $env:GITHUB_OUTPUT
           "version4=$v4" >> $env:GITHUB_OUTPUT
           "tag=v$v" >> $env:GITHUB_OUTPUT
           "release=$($release.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           Write-Host "Version $v4, release: $release"
-
       - name: Stamp version
         shell: pwsh
         run: |
