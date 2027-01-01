@@ -1,103 +1,99 @@
-# FluentBox: тема WinUI 3 для KeePass 2.x
+# FluentBox: a WinUI 3 theme for KeePass 2.x
 
-Плагин для KeePass 2.x (Windows). Оформляет окно в стиле WinUI 3 (Fluent) и раскладывает основные панели так же, как в Strongbox:
+A KeePass 2.x plugin (Windows) that gives KeePass the look of WinUI 3 (Fluent) and arranges the main panels the way Strongbox does:
 
 ```
 ┌──────────────┬───────────────────────────┬──────────────────────┐
-│  Группы      │  Записи                   │  Подробности         │
-│  (сайдбар)   │  название                 │  заголовок + путь    │
-│  ▸ Personal  │  имя пользователя         │  ┌ карточка полей ─┐ │
-│    ▾ Work    │                           │  │ логин      [⧉]  │ │
-│  ▌   Dev     │ ▌ GitHub                  │  │ пароль  [👁][⧉]  │ │
+│  Groups      │  Entries                  │  Details             │
+│  (sidebar)   │  title                    │  header + path       │
+│  ▸ Personal  │  user name                │  ┌ field card ─────┐ │
+│    ▾ Work    │                           │  │ user name  [⧉]  │ │
+│  ▌   Dev     │ ▌ GitHub                  │  │ password [👁][⧉] │ │
 │      Social  │   octo-dev                │  │ TOTP 123 456 ◔  │ │
-│              │   GitLab                  │  │ ссылка  [↗][⧉]  │ │
+│              │   GitLab                  │  │ URL     [↗][⧉]  │ │
 │              │                           │  └─────────────────┘ │
 └──────────────┴───────────────────────────┴──────────────────────┘
 ```
 
-## Возможности
+## Features
 
-- **Три колонки, как в Strongbox.** Слева группы, по центру записи, справа инспектор. Включается через встроенную раскладку KeePass «Side by side», ширина панелей подбирается автоматически.
-- **Панель подробностей в духе инспектора Strongbox** вместо текстового блока KeePass:
-  - иконка, название и путь группы, кнопка «Изменить»;
-  - карточки полей с кнопками «Копировать», «Показать» и «Открыть ссылку». Двойной клик по полю тоже копирует;
-  - открытый пароль с подсветкой цифр и символов;
-  - сила пароля прямо в панели: полоса от красного к зелёному и подпись «78 бит · Хороший» (оценка KeePass, шкала 128 бит как в окне редактирования);
-  - живой код **TOTP** с кольцом обратного отсчёта. Поддерживаются поля `TimeOtp-*` (KeePass), `otp` с `otpauth://` (KeePassXC, Strongbox) и `TOTP Seed`;
-  - пользовательские поля (защищённые скрыты), заметки, теги-чипы, вложения, даты. Истёкшая запись выделена цветом;
-  - уведомление «Скопировано». Копирование идёт через KeePass, поэтому автоочистка буфера обмена работает как обычно.
-- **Fluent-оформление:**
-  - палитра WinUI 3 (Mica base / layer / card), светлая и тёмная темы;
-  - режим «как в системе» с переключением на лету;
-  - акцентный цвет берётся из Windows;
-  - боковая панель в стиле NavigationView: высокие строки, скруглённое выделение, акцентная полоска, шевроны;
-  - список записей со скруглённым выделением. Под названием показывается то, чего нет в колонках: имя пользователя, если его колонка скрыта, иначе URL. Если обе колонки видны, строки однострочные;
-  - меню, панель инструментов, контекстные меню и строка состояния нарисованы собственным рендерером: скруглённая подсветка, акцентные галочки;
-  - панель инструментов в пропорциях WinUI CommandBar (48 px, просторные кнопки), поле поиска высотой 32 px;
-  - поле поиска в стиле WinUI AutoSuggestBox: единое скруглённое поле, отступ текста, лупа справа (клик по ней открывает историю поиска), светлая заливка и акцентная линия при фокусе;
-  - подсказки при вводе: до 10 подходящих записей (иконка, название, имя пользователя, группа). ↑/↓ выбирают, Enter или клик переходит к записи (открывает её группу и выделяет её), строка «Все результаты» и Enter без выбора запускают обычный поиск KeePass, Esc закрывает список. Выключается пунктом «Подсказки в поиске»;
-  - заголовок окна того же цвета, что и фон (Windows 11), тёмные полосы прокрутки и контекстные меню;
-  - диалоги в обеих темах: шрифт Segoe UI вместо Microsoft Sans Serif, плоский баннер, скруглённые кнопки (OK с акцентной заливкой), поля ввода со скруглённой рамкой и акцентной линией при фокусе, карточки вместо рамок групп, вкладки в стиле TabView, флажки и радиокнопки WinUI, списки, полоса качества пароля, Fluent-иконки на кнопках и в меню;
-  - выбор даты в стиле WinUI CalendarDatePicker (календарь месяца, время, ✓ / ✕) вместо старого DateTimePicker: родной контрол KeePass остаётся скрытым и получает выбранное значение;
-  - встроенные картинки KeePass узнаются по пикселям и заменяются Fluent-иконками в любых меню и на кнопках, в том числе в динамических меню (генератор паролей) и меню других плагинов.
-- **Иконки Fluent UI System Icons** (Microsoft, MIT) вместо старых картинок KeePass:
-  - тулбар, главное меню, контекстные меню, меню в трее;
-  - стандартные иконки групп и записей (69 штук): цветные, где они есть в наборе, иначе контурные в цвет текста темы; папки жёлтые;
-  - собственные иконки из базы (логотипы сайтов) остаются как есть, в базу ничего не записывается;
-  - неактивные пункты меню полупрозрачные, как в WinUI;
-  - выключается пунктом «Иконки Fluent».
-- Интерфейс на русском или английском, по языку KeePass.
+- **Three columns, like Strongbox.** Groups on the left, entries in the middle, an inspector on the right. Uses KeePass' built-in "Side by side" layout; panel widths are chosen automatically.
+- **A Strongbox-style details panel** instead of KeePass' text box:
+  - icon, title and group path, an "Edit entry" button;
+  - field cards with Copy, Show and Open buttons; double-clicking a field copies it, too;
+  - revealed passwords with digits and symbols in their own colours;
+  - password strength right in the panel: a red-to-green bar and a label such as "78 bits · Good" (KeePass' estimate, on the same 128-bit scale as the entry dialog);
+  - a live **TOTP** code with a countdown ring. Supports `TimeOtp-*` fields (KeePass), `otp` with `otpauth://` (KeePassXC, Strongbox) and `TOTP Seed`;
+  - custom fields (protected ones hidden), notes, tag chips, attachments, dates; expired entries are highlighted;
+  - a "Copied" toast. Copying goes through KeePass, so clipboard auto-clearing works as usual.
+- **Fluent styling:**
+  - the WinUI 3 palette (Mica base / layer / card), light and dark themes;
+  - a "use system setting" mode that follows Windows on the fly;
+  - the accent colour comes from Windows;
+  - a NavigationView-style sidebar: tall rows, rounded selection, accent pill, chevrons;
+  - an entry list with rounded selection. Below the title it shows what no column shows: the user name if its column is hidden, otherwise the URL. If both columns are visible, rows are single-line;
+  - menus, toolbar, context menus and status bar drawn by an own renderer: rounded highlights, accent check marks;
+  - a toolbar with WinUI CommandBar proportions (48 px, roomy buttons) and a 32 px search box;
+  - a WinUI AutoSuggestBox-style search box: one rounded field, text padding, a magnifier on the right (click it for the search history), lighter fill and an accent line when focused;
+  - search suggestions while typing: up to 10 matching entries (icon, title, user name, group). ↑/↓ select, Enter or a click jumps to the entry (opens its group and selects it); the "All results" row, or Enter without a selection, runs KeePass' normal search; Esc closes the list. Can be turned off ("Search suggestions");
+  - a title bar in the window's background colour (Windows 11), dark scroll bars and context menus;
+  - dialogs in both themes: Segoe UI instead of Microsoft Sans Serif, a flat banner, rounded buttons (OK filled with the accent), text boxes with a rounded frame and an accent line when focused, cards instead of group frames, TabView-style tabs, WinUI check boxes and radio buttons, lists, the password quality bar, Fluent icons on buttons and in menus;
+  - a WinUI CalendarDatePicker-style date picker (month calendar, time, ✓ / ✕) instead of the old DateTimePicker; KeePass' own control stays hidden and receives the chosen value;
+  - KeePass' built-in images are recognised by their pixels and replaced with Fluent icons in any menu and on any button, including dynamic menus (password generator) and menus of other plugins.
+- **Fluent UI System Icons** (Microsoft, MIT) instead of KeePass' old images:
+  - toolbar, main menu, context menus, tray menu;
+  - the 69 standard group and entry icons: coloured where the set has them, otherwise outlined in the theme's text colour; folders are yellow;
+  - custom icons from the database (site logos) stay as they are; nothing is written to the database;
+  - disabled menu items are translucent, as in WinUI;
+  - can be turned off ("Fluent icons").
+- **AutoTypeSearch support.** The search window of the AutoTypeSearch plugin gets the same look: a WinUI text box, two-line results with Fluent icons, highlighted matches, the accent selection pill, the dark theme. Follows "Style dialog windows". If a future AutoTypeSearch version changes, its window simply keeps its own look.
+- English or Russian user interface, following KeePass' language.
 
-- **Совместимость с AutoTypeSearch.** Окно поиска плагина AutoTypeSearch получает тот же вид: поле ввода WinUI, двухстрочные результаты с иконками Fluent, подсветка совпадения, плашка выделения с акцентной полосой, тёмная тема. Включается вместе с оформлением диалогов. Если в новой версии AutoTypeSearch что-то поменяется, его окно просто останется в своём обычном виде.
+## Installation
 
-## Установка
+1. Close KeePass.
+2. Download **one** of these files from [Releases](https://github.com/BggClr/FluentBox/releases/latest) and put it into the `Plugins` folder next to `KeePass.exe`:
+   - `FluentBox.plgx`: a package that KeePass compiles itself on the first start (recommended);
+   - `FluentBox.dll`: a ready-made build.
+3. Start KeePass. The settings are in **Tools → FluentBox**.
+4. KeePass reports new versions itself: **Help → Check for Updates** (and automatically, if update checks are enabled in the options).
 
-1. Закройте KeePass.
-2. Скачайте со страницы [Releases](https://github.com/BggClr/FluentBox/releases/latest) **один** из файлов и положите его в папку `Plugins` рядом с `KeePass.exe`:
-   - `FluentBox.plgx`: пакет, который KeePass сам компилирует при первом запуске (рекомендуется);
-   - `FluentBox.dll`: готовая сборка.
-3. Запустите KeePass. Настройки находятся в меню **Tools → FluentBox**.
-4. О новых версиях KeePass сообщает сам: **Help → Check for Updates** (и автоматически, если проверка включена в настройках).
+## Tools → FluentBox menu
 
-## Меню Tools → FluentBox
-
-| Пункт | Что делает |
+| Item | What it does |
 |---|---|
-| Тема → Как в системе / Светлая / Тёмная | Переключает тему сразу, без перезапуска |
-| Три колонки (как в Strongbox) | Переключает раскладку «бок о бок» и обычную KeePass |
-| Панель подробностей | Инспектор FluentBox или стандартный текстовый блок KeePass |
-| Подзаголовок в списке записей | Строка 48 px с подзаголовком (если ему есть что показать) или компактная 34 px |
-| Иконки Fluent | Fluent UI System Icons или родные иконки KeePass |
-| Подсказки в поиске | Список подходящих записей под полем поиска |
-| Оформлять диалоговые окна | Оформление диалогов в стиле WinUI (действует на окна, открытые после переключения) |
-| Сбросить ширину панелей | Возвращает ширину сайдбара, инспектора и колонок по умолчанию |
+| Theme → Use system setting / Light / Dark | Switches the theme at once, no restart needed |
+| Three columns (Strongbox layout) | Switches between the side-by-side layout and KeePass' usual one |
+| Details panel | The FluentBox inspector or KeePass' standard text box |
+| Subtitle in the entry list | 48 px rows with a subtitle (when there is something to show) or compact 34 px rows |
+| Fluent icons | Fluent UI System Icons or KeePass' own icons |
+| Search suggestions | The list of matching entries below the search box |
+| Style dialog windows | WinUI styling of dialogs (applies to windows opened after switching) |
+| Reset panel widths | Restores the default widths of the sidebar, the inspector and the columns |
 
-## Сборка
+## Building
 
-Нужны только .NET Framework 4.x (есть в Windows) и `KeePass.exe`:
+All you need is .NET Framework 4.x (part of Windows) and `KeePass.exe`:
 
 ```powershell
 .\build.ps1 -KeePassDir "C:\Program Files\KeePass Password Safe 2"          # dist\FluentBox.dll
 .\build.ps1 -KeePassDir "..." -Plgx                                          # + dist\FluentBox.plgx
-.\build.ps1 -KeePassDir "..." -Install                                       # копирует DLL в Plugins
+.\build.ps1 -KeePassDir "..." -Install                                       # copies the DLL to Plugins
 ```
 
-Код написан на C# 5, чтобы KeePass мог скомпилировать PLGX штатным компилятором .NET Framework.
+The code is C# 5, so that KeePass can compile the PLGX with the .NET Framework's own compiler.
 
-### Релизы
+### Releases
 
-Сборку делает GitHub Actions (`.github/workflows/build.yml`): каждый push собирает DLL и PLGX (артефакты сборки), а тег `v*` публикует релиз:
+GitHub Actions (`.github/workflows/build.yml`) builds the DLL and the PLGX on every push and pull request (as build artifacts).
 
-```powershell
-git tag v1.1.0
-git push origin v1.1.0
-```
+The version number lives in `FluentBox/Properties/AssemblyInfo.cs` (`AssemblyVersion`). To publish a release, raise it and push to `main`: when there is no tag `v<version>` yet, the workflow creates the tag and the GitHub release by itself. Pushes that keep the version only build.
 
-Номер версии берётся из тега и вписывается в сборку. К релизу прикладываются `FluentBox.plgx`, `FluentBox.dll` и `version.txt`: по этому файлу KeePass проверяет обновления (`UpdateUrl` плагина указывает на `releases/latest/download/version.txt`).
+Each release carries `FluentBox.plgx`, `FluentBox.dll` and `version.txt`. KeePass checks for updates with that file: the plugin's `UpdateUrl` points to `releases/latest/download/version.txt`.
 
-### Иконки
+### Icons
 
-Иконки уже лежат в `FluentBox/FluentIconData.cs` (PNG 16/24/32/48 px в base64). Пересобирать их нужно, только если вы меняете соответствия в `tools/IconGen/icons.txt`:
+The icons are already in `FluentBox/FluentIconData.cs` (PNG at 16/24/32/48 px, base64). Regenerate them only if you change the mapping in `tools/IconGen/icons.txt`:
 
 ```powershell
 $F = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
@@ -105,41 +101,41 @@ $F = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 
 git clone --filter=blob:none --no-checkout --depth 1 https://github.com/microsoft/fluentui-system-icons fsi
 git -C fsi ls-tree -r --name-only HEAD assets > svglist.txt
-.\IconGen.exe plan tools\IconGen\icons.txt svglist.txt needed.txt      # какие SVG нужны
-git -C fsi sparse-checkout init --no-cone                               # затем впишите needed.txt в fsi\.git\info\sparse-checkout (с / в начале строк)
+.\IconGen.exe plan tools\IconGen\icons.txt svglist.txt needed.txt      # which SVGs are needed
+git -C fsi sparse-checkout init --no-cone                               # then put needed.txt into fsi\.git\info\sparse-checkout (lines starting with /)
 git -C fsi checkout HEAD
 .\IconGen.exe render tools\IconGen\icons.txt svglist.txt fsi FluentBox\FluentIconData.cs
 ```
 
-В `icons.txt` для каждого элемента KeePass перечислены кандидаты; берётся первый существующий. `name`: цветной вариант, если есть, иначе контурный. `name@filled#RRGGBB`: заливной вариант фиксированного цвета.
+For every KeePass item, `icons.txt` lists candidates; the first one that exists is used. `name`: the colour variant if there is one, otherwise the outlined one. `name@filled#RRGGBB`: the filled variant in a fixed colour.
 
-## Структура
+## Structure
 
-| Файл | Назначение |
+| File | Purpose |
 |---|---|
-| `FluentBoxExt.cs` | Точка входа: раскладка, события, меню, настройки |
-| `Theme.cs` | Палитра WinUI 3, системная тема и акцент, шрифты (Segoe UI Variable, Segoe Fluent Icons), скругления |
-| `FluentTsr.cs` | Рендерер меню, панели инструментов и строки состояния (доступен и в Options → Interface) |
-| `GroupTreeStyler.cs` | Дерево групп в стиле NavigationView |
-| `EntryListStyler.cs` | Список записей в стиле WinUI ListView |
-| `DetailsView.cs` | Инспектор записи (карточки, TOTP, теги) |
-| `Totp.cs` | Генерация TOTP (RFC 6238) |
-| `DialogStyler.cs` | Диалоги, вкладки, карточки групп, плоские баннеры |
-| `ButtonPainter.cs`, `CheckPainter.cs`, `TextBoxFrame.cs`, `HeaderTextFixer.cs`, `QualityBarPainter.cs` | Кнопки, флажки и радиокнопки, поля ввода, полоса качества пароля; цвет текста заголовков списков в тёмной теме |
-| `FluentDatePicker.cs` | Выбор даты в стиле WinUI CalendarDatePicker |
-| `SearchBoxPainter.cs`, `QuickSearch.cs` | Поле поиска (отрисовка, высота, история) и всплывающие подсказки с переходом к записи |
-| `AutoTypeSearchStyler.cs` | Оформление окна поиска плагина AutoTypeSearch (через отражение, без зависимости от него) |
-| `Native.cs` | DWM / uxtheme (тёмный заголовок, цвет заголовка, тёмные полосы прокрутки) |
-| `FluentIcons.cs`, `FluentIconData.cs` | Загрузка, перекраска и подстановка иконок Fluent (данные сгенерированы) |
-| `tools/IconGen/` | Генератор иконок: SVG → PNG через WPF, таблица соответствий `icons.txt` |
+| `FluentBoxExt.cs` | Entry point: layout, events, menu, settings |
+| `Theme.cs` | WinUI 3 palette, system theme and accent, fonts (Segoe UI Variable, Segoe Fluent Icons), rounded shapes |
+| `FluentTsr.cs` | Renderer for menus, toolbar and status bar (also selectable in Options → Interface) |
+| `GroupTreeStyler.cs` | NavigationView-style group tree |
+| `EntryListStyler.cs` | WinUI ListView-style entry list |
+| `DetailsView.cs` | Entry inspector (cards, TOTP, tags, password strength) |
+| `Totp.cs` | TOTP generation (RFC 6238) |
+| `DialogStyler.cs` | Dialogs, tabs, group cards, flat banners |
+| `ButtonPainter.cs`, `CheckPainter.cs`, `TextBoxFrame.cs`, `HeaderTextFixer.cs`, `QualityBarPainter.cs` | Buttons, check boxes and radio buttons, text boxes, the password quality bar; list header text colour in the dark theme |
+| `FluentDatePicker.cs` | WinUI CalendarDatePicker-style date picker |
+| `SearchBoxPainter.cs`, `QuickSearch.cs` | The search box (painting, height, history) and the suggestion popup that jumps to entries |
+| `AutoTypeSearchStyler.cs` | Styling of the AutoTypeSearch plugin's search window (through reflection, no dependency on it) |
+| `Native.cs` | DWM / uxtheme (dark title bar, caption colour, dark scroll bars) |
+| `FluentIcons.cs`, `FluentIconData.cs` | Loading, tinting and substituting Fluent icons (the data is generated) |
+| `tools/IconGen/` | Icon generator: SVG → PNG through WPF, mapping table `icons.txt` |
 
-## Ограничения
+## Limitations
 
-- WinForms не умеет настоящий Mica или Acrylic, поэтому полупрозрачные слои заменены непрозрачными цветами из палитры WinUI.
-- Поля даты с флажком или со стрелками вверх/вниз (ShowCheckBox, ShowUpDown) остаются системными.
-- Непредвиденные ошибки плагин пишет в `%TEMP%\FluentBox.log` и продолжает работать, не ломая KeePass.
-- Проверено на KeePass 2.62, Windows 11, масштаб 150%.
+- WinForms cannot do real Mica or Acrylic, so translucent layers are replaced with opaque colours from the WinUI palette.
+- Date fields with a check box or up/down arrows (ShowCheckBox, ShowUpDown) stay native.
+- Unexpected errors are written to `%TEMP%\FluentBox.log`; the plugin keeps working without breaking KeePass.
+- Tested with KeePass 2.62 on Windows 11 at 150% scaling.
 
-## Лицензии
+## Licences
 
-Иконки: [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), © Microsoft Corporation, лицензия MIT (см. `tools/IconGen/FLUENT-ICONS-LICENSE.txt`).
+Icons: [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), © Microsoft Corporation, MIT licence (see `tools/IconGen/FLUENT-ICONS-LICENSE.txt`).

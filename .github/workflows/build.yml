@@ -1,16 +1,21 @@
 name: Build
 
-# Every push and pull request is built; a tag "v1.2.3" publishes a release:
-#   git tag v1.2.3 && git push origin v1.2.3
+# Every push and pull request is built (the plugin files are kept as build artifacts).
+# Releases: the version in FluentBox/Properties/AssemblyInfo.cs is the source of truth.
+# When a push to main carries a version that has no tag "v<version>" yet, the tag
+# and the GitHub release are created automatically. So: bump the version, push.
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write # creating releases
+  contents: write # creating tags and releases
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   KEEPASS_VERSION: "2.62"
@@ -21,25 +26,26 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags, to find out whether this version was released already
 
       - name: Version
         id: ver
         shell: pwsh
         run: |
-          if ($env:GITHUB_REF -like "refs/tags/v*") {
-            $v = $env:GITHUB_REF_NAME.Substring(1)
-            if ($v -notmatch '^\d+\.\d+(\.\d+)?$') { throw "Tag must look like v1.2 or v1.2.3, got $env:GITHUB_REF_NAME" }
-          } else {
-            # Development build: version from AssemblyInfo, build number from the run
-            $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.(\d+)\.(\d+)' | Select-Object -First 1
-            $v = "$($m.Matches[0].Groups[1].Value).$($m.Matches[0].Groups[2].Value).$($m.Matches[0].Groups[3].Value)"
-          }
-          $parts = @($v.Split('.')); while ($parts.Count -lt 3) { $parts += "0" }
-          $v3 = ($parts[0..2] -join '.')
-          $v4 = if ($env:GITHUB_REF -like "refs/tags/v*") { "$v3.0" } else { "$v3.$env:GITHUB_RUN_NUMBER" }
-          "version=$v3" >> $env:GITHUB_OUTPUT
+          $m = Select-String -Path FluentBox/Properties/AssemblyInfo.cs -Pattern 'AssemblyVersion\("(\d+)\.(\d+)\.(\d+)' | Select-Object -First 1
+          if (-not $m) { throw "AssemblyVersion not found" }
+          $g = $m.Matches[0].Groups
+          $v = "$($g[1].Value).$($g[2].Value).$($g[3].Value)"
+          $tag = "v$v"
+          $exists = [bool](git tag --list $tag)
+          $release = ($env:GITHUB_EVENT_NAME -ne 'pull_request') -and ($env:GITHUB_REF -eq 'refs/heads/main') -and (-not $exists)
+          $v4 = if ($release) { "$v.0" } else { "$v.$env:GITHUB_RUN_NUMBER" }
+          "version=$v" >> $env:GITHUB_OUTPUT
           "version4=$v4" >> $env:GITHUB_OUTPUT
-          Write-Host "Version $v4"
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "release=$($release.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $v4, tag $tag exists: $exists, release: $release"
 
       - name: Stamp version
         shell: pwsh
@@ -84,10 +90,12 @@ jobs:
           name: FluentBox-${{ steps.ver.outputs.version4 }}
           path: dist/*
 
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Release ${{ steps.ver.outputs.tag }}
+        if: steps.ver.outputs.release == 'true'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: FluentBox ${{ steps.ver.outputs.version }}
           generate_release_notes: true
           files: |
