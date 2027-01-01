@@ -3,16 +3,8 @@
 A KeePass 2.x plugin (Windows) that gives KeePass the look of WinUI 3 (Fluent) and arranges the main panels the way Strongbox does:
 
 ```
-┌──────────────┬───────────────────────────┬──────────────────────┐
-│  Groups      │  Entries                  │  Details             │
-│  (sidebar)   │  title                    │  header + path       │
-│  ▸ Personal  │  user name                │  ┌ field card ─────┐ │
-│    ▾ Work    │                           │  │ user name  [⧉]  │ │
-│  ▌   Dev     │ ▌ GitHub                  │  │ password [👁][⧉] │ │
-│      Social  │   octo-dev                │  │ TOTP 123 456 ◔  │ │
-│              │   GitLab                  │  │ URL     [↗][⧉]  │ │
-│              │                           │  └─────────────────┘ │
-└──────────────┴───────────────────────────┴──────────────────────┘
+<img width="3840" height="2088" alt="image" src="https://github.com/user-attachments/assets/ad7aed7f-716a-42f2-aa7c-cdfdd9b75b67" />
+
 ```
 
 ## Features
